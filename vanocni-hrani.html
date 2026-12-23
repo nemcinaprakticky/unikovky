@@ -89,6 +89,7 @@ $$('.volby[data-ok]').forEach(g=>$$('.v',g).forEach(b=>b.onclick=()=>{$$('.v',g)
 const nor=s=>s.trim().toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[’'.!,]/g,'');
 $$('input[data-o]').forEach(i=>{const t=()=>{i.classList.remove('ok','ne');if(!i.value)return;i.classList.add(nor(i.value)===nor(i.dataset.o)?'ok':'ne')};i.onchange=t;i.oninput=()=>{i.classList.remove('ok','ne');if(nor(i.value)===nor(i.dataset.o))i.classList.add('ok')}});
 $$('.vyhod').forEach(b=>b.onclick=()=>{const g=b.dataset.g,ins=$$('input[data-g="'+g+'"]');let ok=0;const rows=ins.map(i=>{const good=nor(i.value)===nor(i.dataset.o);if(good)ok++;i.classList.remove('ok','ne');i.classList.add(good?'ok':'ne');return '<div><b>'+i.dataset.o+'</b> = '+i.dataset.cz+(good?'':' <small>(ty: '+(i.value||'nic')+')</small>')+'</div>'});const v=$('#vys-'+g);v.className='vys '+(ok===ins.length?'ok':'ne');v.innerHTML='<b>Správně '+ok+' z '+ins.length+'.</b> Řešení:'+rows.join('')});
+$$('input[data-g]').forEach(i=>i.addEventListener('input',()=>{const g=i.dataset.g;clearTimeout(window['t'+g]);if($$('input[data-g="'+g+'"]').every(x=>x.value.trim()))window['t'+g]=setTimeout(()=>$('.vyhod[data-g="'+g+'"]').click(),1500)}));
 const krList=()=>{const v=$('#krR');v.className='vys ok';v.innerHTML='<b>Řešení křížovky:</b>'+KRH.map(o=>'<div>'+o.n+(o.d?' svisle':' vodorovně')+': <b>'+o.w+'</b> ('+o.h+')</div>').join('')};
 $('#krKontrola').addEventListener('click',krList);$('#krReseni').addEventListener('click',krList);
 </script></body></html>
